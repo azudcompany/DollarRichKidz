@@ -2,20 +2,198 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dollar Rich Kidz · Best Artillery en 3D</title>
+<meta name="description" content="Drop 01 Best Artillery de Dollar Rich Kidz: girá cada prenda, mirala de frente y de espalda, armá tu fit.">
+<meta name="theme-color" content="#0e0e0e">
 <meta name="robots" content="noindex, nofollow">
-<title>Dollar Rich Kidz · Próximamente</title>
-<style>
-  html,body{margin:0;height:100%}
-  body{display:grid;place-items:center;background:#0d0d0d;color:#f2f2f2;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
-  h1{font-size:clamp(2rem,7vw,4.5rem);letter-spacing:.04em;margin:0 0 .4em}
-  p{margin:0;opacity:.6;font-size:1rem;letter-spacing:.2em;text-transform:uppercase}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "fflate": "https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js"
+} }
+</script>
 </head>
 <body>
-  <main>
-    <h1>Dollar Rich Kidz</h1>
-    <p>Próximamente</p>
-  </main>
+
+<div class="ticker" aria-label="Beneficios">
+  <div class="ticker-track">
+    <span>Envío gratis desde $100.000</span><i>✦</i><span>6 cuotas sin interés</span><i>✦</i><span>20% off por transferencia</span><i>✦</i><span>Cambio de talle gratis</span><i>✦</i>
+    <span>Envío gratis desde $100.000</span><i>✦</i><span>6 cuotas sin interés</span><i>✦</i><span>20% off por transferencia</span><i>✦</i><span>Cambio de talle gratis</span><i>✦</i>
+  </div>
+</div>
+
+<header class="top">
+  <a class="logo" href="#" aria-label="Dollar Rich Kidz">
+    <img src="https://acdn-us.mitiendanube.com/stores/005/753/308/themes/common/logo-355455990-1753293735-e3bfb7e35cb487e3ce19e52c5923d1c91753293735.png" alt="Dollar Rich Kidz">
+  </a>
+  <nav class="nav">
+    <a href="#drop">Drop 01</a>
+    <a href="#fit">Armá tu fit</a>
+    <a href="#look">Lookbook</a>
+  </nav>
+  <button class="bag-btn" id="bagBtn" aria-label="Abrir carrito">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <b id="bagCount">0</b>
+  </button>
+</header>
+
+<main>
+<!-- ===== STAGE ===== -->
+<section class="stage" id="drop">
+  <div class="stage-bg" aria-hidden="true">
+    <span class="huge h1">BEST</span>
+    <span class="huge h2">ARTILLERY</span>
+  </div>
+  <div class="stage-tag"><b>DROP 01</b><span>/ BEST ARTILLERY</span></div>
+  <canvas id="stageCanvas" aria-label="Prenda en 3D. Arrastrá para girarla."></canvas>
+
+  <div class="loader" id="loader">
+    <div class="loader-box">
+      <div class="loader-logo">DRK</div>
+      <div class="bar"><i id="loaderBar"></i></div>
+      <p id="loaderTxt">Cargando el drop…</p>
+    </div>
+  </div>
+
+  <div class="hint" id="hint"><span class="hand">↔</span> Arrastrá para girar</div>
+
+  <div class="stage-ui">
+    <button class="arrow prev" id="prevBtn" aria-label="Prenda anterior">←</button>
+    <div class="counter"><b id="idxNow">01</b><span>/ 07</span></div>
+    <button class="arrow next" id="nextBtn" aria-label="Prenda siguiente">→</button>
+  </div>
+
+  <div class="view-ctrl">
+    <button id="flipBtn" class="pill"><span id="flipTxt">Ver espalda</span></button>
+    <button id="zoomBtn" class="pill icon" aria-label="Acercar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8v6M8 11h6" id="zoomPlus"/></svg></button>
+  </div>
+</section>
+
+<!-- ===== PRODUCT ===== -->
+<section class="product" id="product">
+  <div class="thumbs" id="thumbs" role="tablist" aria-label="Prendas del drop"></div>
+  <div class="p-info">
+    <div class="p-head">
+      <span class="p-kicker" id="pKicker">Remera · Heavy 16/1</span>
+      <h1 class="p-name" id="pName">Artillery Plastic Kidz</h1>
+    </div>
+    <p class="p-desc" id="pDesc"></p>
+    <div class="p-price">
+      <div><span class="now" id="pPrice">$62.000</span><span class="cuotas" id="pCuotas">6 cuotas sin interés de $10.333</span></div>
+      <div class="transfer"><b id="pTransfer">$49.600</b><span>con transferencia</span></div>
+    </div>
+    <div class="sizes">
+      <div class="sizes-top"><span>Talle</span><button class="link" id="guideBtn">Guía de talles</button></div>
+      <div class="size-row" id="sizeRow"></div>
+    </div>
+    <div class="p-actions">
+      <button class="btn-red" id="addBtn">Agregar al carrito</button>
+      <a class="btn-ghost" id="storeLink" href="#" target="_blank" rel="noopener">Ver en la tienda</a>
+    </div>
+    <ul class="perks">
+      <li>Cada pedido viaja con una sorpresa y tarjeta De / Para</li>
+      <li>Cambio de talle gratis</li>
+      <li>Retiro en La Dollar House</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== FIT BUILDER ===== -->
+<section class="fit" id="fit">
+  <div class="fit-head">
+    <span class="eyebrow">Outfits completos · 10% off</span>
+    <h2>ARMÁ TU FIT</h2>
+    <p>Elegí una remera y una bermuda del drop y miralas juntas, girando, antes de comprar.</p>
+  </div>
+  <div class="fit-grid">
+    <div class="fit-stage">
+      <canvas id="fitCanvas" aria-label="Outfit en 3D"></canvas>
+      <div class="fit-badge">FIT <b id="fitNum">001</b></div>
+    </div>
+    <div class="fit-pick">
+      <div class="pick-group">
+        <span class="pick-label">Arriba</span>
+        <div class="pick-row" id="pickTop"></div>
+      </div>
+      <div class="pick-group">
+        <span class="pick-label">Abajo</span>
+        <div class="pick-row" id="pickBottom"></div>
+      </div>
+      <div class="fit-total">
+        <div><span class="was" id="fitWas">$162.000</span><span class="now" id="fitNow">$145.800</span></div>
+        <button class="btn-red" id="fitAdd">Llevar el fit</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOOKBOOK ===== -->
+<section class="look" id="look">
+  <div class="look-head">
+    <span class="eyebrow">Lookbook</span>
+    <h2>SHOT EN EL ALMACÉN</h2>
+  </div>
+  <div class="look-strip" id="lookStrip"></div>
+</section>
+
+<section class="news">
+  <h3>PRIVATE ACCESS / DROP ALERTS</h3>
+  <p>Enterate del próximo drop antes que nadie.</p>
+  <form class="news-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='¡Adentro!';">
+    <input type="email" placeholder="tu@mail.com" required aria-label="Tu mail">
+    <button type="submit">Suscribirme</button>
+  </form>
+  <small>Solo reales, fakes abstenerse…</small>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-row">
+    <span>Dollar Rich Kidz — Mendoza, Argentina</span>
+    <span>La compra sigue por la Tiendanube de la marca</span>
+  </div>
+  <div class="foot-azud">Maqueta · sitio web creado por <b>AZUD</b></div>
+</footer>
+
+<!-- bag drawer -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-in">
+    <div class="drawer-top"><b>TU CARRITO</b><button id="closeBag" aria-label="Cerrar">✕</button></div>
+    <div class="drawer-items" id="bagItems"><p class="empty">Todavía no agregaste nada.</p></div>
+    <div class="drawer-foot">
+      <div class="drawer-total"><span>Total</span><b id="bagTotal">$0</b></div>
+      <div class="drawer-transfer" id="bagTransfer"></div>
+      <a class="btn-red full" id="checkoutBtn" href="https://www.dollarrichkidz.com/" target="_blank" rel="noopener">Finalizar compra</a>
+      <small>El pago, el envío y el stock siguen por su Tiendanube.</small>
+    </div>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<div class="modal" id="guide" aria-hidden="true">
+  <div class="modal-in">
+    <button class="modal-x" id="guideX" aria-label="Cerrar">✕</button>
+    <h3>GUÍA DE TALLES · REMERAS</h3>
+    <table>
+      <tr><th>Talle</th><th>Ancho</th><th>Largo</th><th>Manga</th></tr>
+      <tr><td>1</td><td>60</td><td>67</td><td>24</td></tr>
+      <tr><td>2</td><td>60</td><td>70</td><td>26</td></tr>
+      <tr><td>3</td><td>62</td><td>73</td><td>30</td></tr>
+      <tr><td>4</td><td>64</td><td>77</td><td>32</td></tr>
+      <tr><td>5</td><td>65</td><td>84</td><td>34</td></tr>
+    </table>
+    <p>Medidas en centímetros. Calce boxy.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="app.js"></script>
 </body>
 </html>
