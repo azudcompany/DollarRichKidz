@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { unzipSync } from 'fflate';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 /* ================= DATA ================= */
 const ZIP = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3KNFxFLTfx99H9YLuUnw1s6yYTc/a6c4769a-08d8-479a-a92d-c49a9a4bcec4.zip';
@@ -245,9 +246,24 @@ async function getTex(id){
   for(const t of [f,b]){ t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; }
   return texCache[id] = { f, b };
 }
+// Modelo 3D hecho en Blender (GLB). Si el archivo no está, se usa el armado desde la foto.
+let pkModel = null;
+function loadPKModel(){
+  if(!pkModel) pkModel = new GLTFLoader().loadAsync('models/remera_plastickidz.glb').then(g => {
+    const obj = g.scene;
+    const box = new THREE.Box3().setFromObject(obj);
+    const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+    const s = 2 / size.y; // misma altura de referencia que el armado desde la foto
+    obj.scale.setScalar(s); obj.position.copy(c).multiplyScalar(-s);
+    const root = new THREE.Group(); root.add(obj); return root;
+  }).catch(() => null);
+  return pkModel;
+}
 async function getGarment(id){
   if(garments[id]) return garments[id];
-  const it = ITEMS.find(i=>i.id===id); const t = await getTex(id);
+  const it = ITEMS.find(i=>i.id===id);
+  if(id === 'pk'){ const m = await loadPKModel(); if(m) return garments[id] = m; }
+  const t = await getTex(id);
   return garments[id] = buildGarment(t.f, t.b, it.type);
 }
 
